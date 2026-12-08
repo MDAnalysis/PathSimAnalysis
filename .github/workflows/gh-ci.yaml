@@ -125,15 +125,15 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@v7
       with:
-        python-version: "3.11"
+        python-version: "3.12"
 
     - name: Install dependencies
       run: |
-        pip install build twine
+        pip install "pipx<1.19.3" twine
 
     - name: Build package
       run: |
-        python -m build --sdist
+        python -m pipx run build --sdist
 
     - name: Check package build
       run: |
