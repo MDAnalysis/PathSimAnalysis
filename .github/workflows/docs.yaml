@@ -25,20 +25,21 @@ jobs:
       with:
         fetch-depth: 0         
 
-    - name: setup_miniconda
-      uses: conda-incubator/setup-miniconda@v4
+    - name: setup_micromamba
+      uses: mamba-org/setup-micromamba@v3
       with:
-        python-version: 3.11
         environment-file: docs/requirements.yaml
-        auto-update-conda: true
-        channel-priority: flexible
-        channels: conda-forge
-        miniforge-version: latest
-        use-mamba: true
+        environment-name: pathsimanalysis-docs
+        create-args: >-
+          python=3.14
+          pip
+        condarc: |
+          channels:
+            - conda-forge
 
     - name: Build and install package
       run: |
-          mamba env update -n test -f devtools/conda-envs/test_env.yaml
+          micromamba install -y -n pathsimanalysis-docs -f devtools/conda-envs/test_env.yaml
           python -m pip install -e .
 
     - name: build docs
