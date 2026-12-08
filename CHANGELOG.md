@@ -16,6 +16,12 @@ The rules for this file:
   * accompany each entry with github issue/PR number (Issue #xyz)
 -->
 
+## [Unreleased]
+
+### Authors
+- orbeckst
+
+
 ## [1.2.1] -- 2026-07-23
 
 ### Authors
@@ -82,6 +88,9 @@ listed in the AUTHORS.md file.
 - GitHub actions workflow for building and deploying docs to GitHub pages 
   (PR #2)
 
-[Unreleased]: https://github.com/MDAnalysis/PathSimAnalysis/compare/1.0.1...HEAD
+[Unreleased]: https://github.com/MDAnalysis/PathSimAnalysis/compare/1.2.1...HEAD
+[1.2.1]: https://github.com/MDAnalysis/PathSimAnalysis/compare/1.2.0...1.2.1
+[1.2.0]: https://github.com/MDAnalysis/PathSimAnalysis/compare/1.1.0...1.2.0
+[1.1.0]: https://github.com/MDAnalysis/PathSimAnalysis/compare/1.0.1...1.1.0
 [1.0.1]: https://github.com/MDAnalysis/PathSimAnalysis/compare/1.0.0...1.0.1
 [1.0.0]: https://github.com/MDAnalysis/PathSimAnalysis/releases/tag/1.0.0

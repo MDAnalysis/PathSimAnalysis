@@ -246,7 +246,8 @@ class TestPSAnalysis(object):
     def test_dist_mat_to_vec_i_greater_j(self):
         """Test the index of corresponding distance vector is correct if i > j"""
         err_msg = "dist_mat_to_vec function returning wrong values"
-        assert_equal(PSA.dist_mat_to_vec(5, 4, 3), 9, err_msg)
+        with pytest.warns(UserWarning, match="Column index entered"):
+            assert_equal(PSA.dist_mat_to_vec(5, 4, 3), 9, err_msg)
 
     def test_dist_mat_to_vec_input_numpy_integer_32(self):
         """Test whether inputs are supported as numpy integers rather than normal Integers"""
@@ -396,8 +397,8 @@ class _BaseHausdorffDistance(object):
     def random_angles(self):
         return np.random.random((100,)) * np.pi * 2
 
-    @staticmethod
     @pytest.fixture()
+    @staticmethod
     def path_1(random_angles):
         random_columns = np.column_stack((random_angles,
                                           random_angles,
@@ -407,8 +408,8 @@ class _BaseHausdorffDistance(object):
 
         return random_columns
 
-    @staticmethod
     @pytest.fixture()
+    @staticmethod
     def path_2(random_angles):
         random_columns_2 = np.column_stack((random_angles,
                                             random_angles,
